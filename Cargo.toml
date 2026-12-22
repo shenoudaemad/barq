@@ -1,0 +1,22 @@
+[package]
+name = "barq"
+version = "0.1.0"
+edition = "2021"
+description = "Instant file search: an open-source, cross-platform indexer with a CLI and a local web UI"
+license = "MIT"
+
+[[bin]]
+name = "barq"
+path = "src/main.rs"
+
+[dependencies]
+regex = "1"
+notify = "6"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
