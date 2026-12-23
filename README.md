@@ -17,6 +17,23 @@ $ barq search report ext:pdf
 /home/you/projects/site/docs/report_2026.pdf
 ```
 
+## Screenshots
+
+All three are from a real run on this machine: 200,000 generated files in `/tmp/bench/tree`
+(`scripts/gen_bench.py`), then the shipped v0.1.0 binary.
+
+**1. Indexing 200,000 files and the index it wrote.**
+
+![barq indexing 200k files and stats](assets/barq-index.png)
+
+**2. Searches: extension filter, regex over every name, and a size filter, with `barq bench`.**
+
+![barq searches and benchmark](assets/barq-search.png)
+
+**3. The local web UI answering `report ext:pdf` from the same index: 207 matches in 0.140 ms.**
+
+![barq web UI with 207 matches](assets/barq-ui.png)
+
 ## Numbers
 
 Everything below was measured on the machine described, with the commands shown. Reproduce them with
